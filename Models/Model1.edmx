@@ -1,0 +1,512 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="websitedata_dotNetModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Episodes">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="filmid" Type="int" Nullable="false" />
+          <Property Name="title" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="meta" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="hide" Type="bit" Nullable="false" />
+          <Property Name="order" Type="int" Nullable="false" />
+          <Property Name="datebegin" Type="smalldatetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Films">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="studio" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="director" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="description" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="duration" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="rating" Type="float" Nullable="false" />
+          <Property Name="imageurl" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="meta" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="hide" Type="bit" Nullable="false" />
+          <Property Name="order" Type="int" Nullable="false" />
+          <Property Name="datebegin" Type="smalldatetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Films_Gendes">
+          <Key>
+            <PropertyRef Name="filmid" />
+            <PropertyRef Name="genreid" />
+          </Key>
+          <Property Name="filmid" Type="int" Nullable="false" />
+          <Property Name="genreid" Type="int" Nullable="false" />
+          <Property Name="meta" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="hide" Type="bit" Nullable="false" />
+          <Property Name="order" Type="int" Nullable="false" />
+          <Property Name="datebegin" Type="smalldatetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Genres">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="link" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="meta" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="hide" Type="bit" Nullable="false" />
+          <Property Name="order" Type="int" Nullable="false" />
+          <Property Name="datebegin" Type="smalldatetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Menus">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="link" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="meta" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="hide" Type="bit" Nullable="false" />
+          <Property Name="order" Type="int" Nullable="false" />
+          <Property Name="datebegin" Type="smalldatetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Reviews">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="filmid" Type="int" Nullable="false" />
+          <Property Name="userid" Type="int" Nullable="false" />
+          <Property Name="rating" Type="float" Nullable="false" />
+          <Property Name="comment" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="meta" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="hide" Type="bit" Nullable="false" />
+          <Property Name="order" Type="int" Nullable="false" />
+          <Property Name="datebegin" Type="smalldatetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="username" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="email" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="meta" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="hide" Type="bit" Nullable="false" />
+          <Property Name="order" Type="int" Nullable="false" />
+          <Property Name="datebegin" Type="smalldatetime" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__Episodes__filmid__3F466844">
+          <End Role="Films" Type="Self.Films" Multiplicity="1" />
+          <End Role="Episodes" Type="Self.Episodes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Films">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Episodes">
+              <PropertyRef Name="filmid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Films_Gen__filmi__5165187F">
+          <End Role="Films" Type="Self.Films" Multiplicity="1" />
+          <End Role="Films_Gendes" Type="Self.Films_Gendes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Films">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Films_Gendes">
+              <PropertyRef Name="filmid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Films_Gen__genre__52593CB8">
+          <End Role="Genres" Type="Self.Genres" Multiplicity="1" />
+          <End Role="Films_Gendes" Type="Self.Films_Gendes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Genres">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Films_Gendes">
+              <PropertyRef Name="genreid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Reviews__filmid__47DBAE45">
+          <End Role="Films" Type="Self.Films" Multiplicity="1" />
+          <End Role="Reviews" Type="Self.Reviews" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Films">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Reviews">
+              <PropertyRef Name="filmid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Reviews__userid__48CFD27E">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="Reviews" Type="Self.Reviews" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Reviews">
+              <PropertyRef Name="userid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="websitedata_dotNetModelStoreContainer">
+          <EntitySet Name="Episodes" EntityType="Self.Episodes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Films" EntityType="Self.Films" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Films_Gendes" EntityType="Self.Films_Gendes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Genres" EntityType="Self.Genres" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Menus" EntityType="Self.Menus" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Reviews" EntityType="Self.Reviews" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Episodes__filmid__3F466844" Association="Self.FK__Episodes__filmid__3F466844">
+            <End Role="Films" EntitySet="Films" />
+            <End Role="Episodes" EntitySet="Episodes" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Films_Gen__filmi__5165187F" Association="Self.FK__Films_Gen__filmi__5165187F">
+            <End Role="Films" EntitySet="Films" />
+            <End Role="Films_Gendes" EntitySet="Films_Gendes" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Films_Gen__genre__52593CB8" Association="Self.FK__Films_Gen__genre__52593CB8">
+            <End Role="Genres" EntitySet="Genres" />
+            <End Role="Films_Gendes" EntitySet="Films_Gendes" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Reviews__filmid__47DBAE45" Association="Self.FK__Reviews__filmid__47DBAE45">
+            <End Role="Films" EntitySet="Films" />
+            <End Role="Reviews" EntitySet="Reviews" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Reviews__userid__48CFD27E" Association="Self.FK__Reviews__userid__48CFD27E">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Reviews" EntitySet="Reviews" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="websitedata_dotNetModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Episode">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="filmid" Type="Int32" Nullable="false" />
+          <Property Name="title" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="meta" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="hide" Type="Boolean" Nullable="false" />
+          <Property Name="order" Type="Int32" Nullable="false" />
+          <Property Name="datebegin" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Film" Relationship="Self.FK__Episodes__filmid__3F466844" FromRole="Episodes" ToRole="Films" />
+        </EntityType>
+        <EntityType Name="Film">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="studio" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="director" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="duration" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="rating" Type="Double" Nullable="false" />
+          <Property Name="imageurl" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="meta" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="hide" Type="Boolean" Nullable="false" />
+          <Property Name="order" Type="Int32" Nullable="false" />
+          <Property Name="datebegin" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Episodes" Relationship="Self.FK__Episodes__filmid__3F466844" FromRole="Films" ToRole="Episodes" />
+          <NavigationProperty Name="Films_Gendes" Relationship="Self.FK__Films_Gen__filmi__5165187F" FromRole="Films" ToRole="Films_Gendes" />
+          <NavigationProperty Name="Reviews" Relationship="Self.FK__Reviews__filmid__47DBAE45" FromRole="Films" ToRole="Reviews" />
+        </EntityType>
+        <EntityType Name="Films_Gendes">
+          <Key>
+            <PropertyRef Name="filmid" />
+            <PropertyRef Name="genreid" />
+          </Key>
+          <Property Name="filmid" Type="Int32" Nullable="false" />
+          <Property Name="genreid" Type="Int32" Nullable="false" />
+          <Property Name="meta" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="hide" Type="Boolean" Nullable="false" />
+          <Property Name="order" Type="Int32" Nullable="false" />
+          <Property Name="datebegin" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Film" Relationship="Self.FK__Films_Gen__filmi__5165187F" FromRole="Films_Gendes" ToRole="Films" />
+          <NavigationProperty Name="Genre" Relationship="Self.FK__Films_Gen__genre__52593CB8" FromRole="Films_Gendes" ToRole="Genres" />
+        </EntityType>
+        <EntityType Name="Genre">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="link" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="meta" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="hide" Type="Boolean" Nullable="false" />
+          <Property Name="order" Type="Int32" Nullable="false" />
+          <Property Name="datebegin" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Films_Gendes" Relationship="Self.FK__Films_Gen__genre__52593CB8" FromRole="Genres" ToRole="Films_Gendes" />
+        </EntityType>
+        <EntityType Name="Menu">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="link" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="meta" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="hide" Type="Boolean" Nullable="false" />
+          <Property Name="order" Type="Int32" Nullable="false" />
+          <Property Name="datebegin" Type="DateTime" Nullable="false" Precision="0" />
+        </EntityType>
+        <EntityType Name="Review">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="filmid" Type="Int32" Nullable="false" />
+          <Property Name="userid" Type="Int32" Nullable="false" />
+          <Property Name="rating" Type="Double" Nullable="false" />
+          <Property Name="comment" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="meta" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="hide" Type="Boolean" Nullable="false" />
+          <Property Name="order" Type="Int32" Nullable="false" />
+          <Property Name="datebegin" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Film" Relationship="Self.FK__Reviews__filmid__47DBAE45" FromRole="Reviews" ToRole="Films" />
+          <NavigationProperty Name="User" Relationship="Self.FK__Reviews__userid__48CFD27E" FromRole="Reviews" ToRole="Users" />
+        </EntityType>
+        <EntityType Name="User">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="username" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="email" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="meta" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="hide" Type="Boolean" Nullable="false" />
+          <Property Name="order" Type="Int32" Nullable="false" />
+          <Property Name="datebegin" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Reviews" Relationship="Self.FK__Reviews__userid__48CFD27E" FromRole="Users" ToRole="Reviews" />
+        </EntityType>
+        <Association Name="FK__Episodes__filmid__3F466844">
+          <End Role="Films" Type="Self.Film" Multiplicity="1" />
+          <End Role="Episodes" Type="Self.Episode" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Films">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Episodes">
+              <PropertyRef Name="filmid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Films_Gen__filmi__5165187F">
+          <End Role="Films" Type="Self.Film" Multiplicity="1" />
+          <End Role="Films_Gendes" Type="Self.Films_Gendes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Films">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Films_Gendes">
+              <PropertyRef Name="filmid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Reviews__filmid__47DBAE45">
+          <End Role="Films" Type="Self.Film" Multiplicity="1" />
+          <End Role="Reviews" Type="Self.Review" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Films">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Reviews">
+              <PropertyRef Name="filmid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Films_Gen__genre__52593CB8">
+          <End Role="Genres" Type="Self.Genre" Multiplicity="1" />
+          <End Role="Films_Gendes" Type="Self.Films_Gendes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Genres">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Films_Gendes">
+              <PropertyRef Name="genreid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Reviews__userid__48CFD27E">
+          <End Role="Users" Type="Self.User" Multiplicity="1" />
+          <End Role="Reviews" Type="Self.Review" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Reviews">
+              <PropertyRef Name="userid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="websitedata_dotNetEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Episodes" EntityType="Self.Episode" />
+          <EntitySet Name="Films" EntityType="Self.Film" />
+          <EntitySet Name="Films_Gendes" EntityType="Self.Films_Gendes" />
+          <EntitySet Name="Genres" EntityType="Self.Genre" />
+          <EntitySet Name="Menus" EntityType="Self.Menu" />
+          <EntitySet Name="Reviews" EntityType="Self.Review" />
+          <EntitySet Name="Users" EntityType="Self.User" />
+          <AssociationSet Name="FK__Episodes__filmid__3F466844" Association="Self.FK__Episodes__filmid__3F466844">
+            <End Role="Films" EntitySet="Films" />
+            <End Role="Episodes" EntitySet="Episodes" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Films_Gen__filmi__5165187F" Association="Self.FK__Films_Gen__filmi__5165187F">
+            <End Role="Films" EntitySet="Films" />
+            <End Role="Films_Gendes" EntitySet="Films_Gendes" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Reviews__filmid__47DBAE45" Association="Self.FK__Reviews__filmid__47DBAE45">
+            <End Role="Films" EntitySet="Films" />
+            <End Role="Reviews" EntitySet="Reviews" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Films_Gen__genre__52593CB8" Association="Self.FK__Films_Gen__genre__52593CB8">
+            <End Role="Genres" EntitySet="Genres" />
+            <End Role="Films_Gendes" EntitySet="Films_Gendes" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Reviews__userid__48CFD27E" Association="Self.FK__Reviews__userid__48CFD27E">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Reviews" EntitySet="Reviews" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="websitedata_dotNetModelStoreContainer" CdmEntityContainer="websitedata_dotNetEntities">
+          <EntitySetMapping Name="Episodes">
+            <EntityTypeMapping TypeName="websitedata_dotNetModel.Episode">
+              <MappingFragment StoreEntitySet="Episodes">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="filmid" ColumnName="filmid" />
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="meta" ColumnName="meta" />
+                <ScalarProperty Name="hide" ColumnName="hide" />
+                <ScalarProperty Name="order" ColumnName="order" />
+                <ScalarProperty Name="datebegin" ColumnName="datebegin" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Films">
+            <EntityTypeMapping TypeName="websitedata_dotNetModel.Film">
+              <MappingFragment StoreEntitySet="Films">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="studio" ColumnName="studio" />
+                <ScalarProperty Name="director" ColumnName="director" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="duration" ColumnName="duration" />
+                <ScalarProperty Name="rating" ColumnName="rating" />
+                <ScalarProperty Name="imageurl" ColumnName="imageurl" />
+                <ScalarProperty Name="meta" ColumnName="meta" />
+                <ScalarProperty Name="hide" ColumnName="hide" />
+                <ScalarProperty Name="order" ColumnName="order" />
+                <ScalarProperty Name="datebegin" ColumnName="datebegin" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Films_Gendes">
+            <EntityTypeMapping TypeName="websitedata_dotNetModel.Films_Gendes">
+              <MappingFragment StoreEntitySet="Films_Gendes">
+                <ScalarProperty Name="filmid" ColumnName="filmid" />
+                <ScalarProperty Name="genreid" ColumnName="genreid" />
+                <ScalarProperty Name="meta" ColumnName="meta" />
+                <ScalarProperty Name="hide" ColumnName="hide" />
+                <ScalarProperty Name="order" ColumnName="order" />
+                <ScalarProperty Name="datebegin" ColumnName="datebegin" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Genres">
+            <EntityTypeMapping TypeName="websitedata_dotNetModel.Genre">
+              <MappingFragment StoreEntitySet="Genres">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="link" ColumnName="link" />
+                <ScalarProperty Name="meta" ColumnName="meta" />
+                <ScalarProperty Name="hide" ColumnName="hide" />
+                <ScalarProperty Name="order" ColumnName="order" />
+                <ScalarProperty Name="datebegin" ColumnName="datebegin" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Menus">
+            <EntityTypeMapping TypeName="websitedata_dotNetModel.Menu">
+              <MappingFragment StoreEntitySet="Menus">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="link" ColumnName="link" />
+                <ScalarProperty Name="meta" ColumnName="meta" />
+                <ScalarProperty Name="hide" ColumnName="hide" />
+                <ScalarProperty Name="order" ColumnName="order" />
+                <ScalarProperty Name="datebegin" ColumnName="datebegin" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Reviews">
+            <EntityTypeMapping TypeName="websitedata_dotNetModel.Review">
+              <MappingFragment StoreEntitySet="Reviews">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="filmid" ColumnName="filmid" />
+                <ScalarProperty Name="userid" ColumnName="userid" />
+                <ScalarProperty Name="rating" ColumnName="rating" />
+                <ScalarProperty Name="comment" ColumnName="comment" />
+                <ScalarProperty Name="meta" ColumnName="meta" />
+                <ScalarProperty Name="hide" ColumnName="hide" />
+                <ScalarProperty Name="order" ColumnName="order" />
+                <ScalarProperty Name="datebegin" ColumnName="datebegin" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Users">
+            <EntityTypeMapping TypeName="websitedata_dotNetModel.User">
+              <MappingFragment StoreEntitySet="Users">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="username" ColumnName="username" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="meta" ColumnName="meta" />
+                <ScalarProperty Name="hide" ColumnName="hide" />
+                <ScalarProperty Name="order" ColumnName="order" />
+                <ScalarProperty Name="datebegin" ColumnName="datebegin" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

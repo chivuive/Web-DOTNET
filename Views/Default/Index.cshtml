@@ -1,0 +1,71 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+    Layout = "~/Views/Shared/_MyLayout.cshtml";
+}
+
+<!-- Slide Section Begin -->
+<section class="hero">
+    <div class="container">
+        <div class="hero__slider owl-carousel">
+
+            @{ Html.RenderAction("getSlide", "Default");}
+
+        </div>
+    </div>
+</section>
+<!-- Slide Section End -->
+
+<!-- Product Section Begin -->
+<section class="product spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+
+                <!--Movie-->>
+                <div class="default__product">
+                    @{ Html.RenderAction("getGenre", "Default", new { name = "Movie" });}
+                </div>
+
+                <!--Series-->
+                <div class="default__product">
+                   @{ Html.RenderAction("getGenre", "Default", new { name = "Series" });}
+                </div>
+
+                <!--Anime-->
+                <div class="default__product">
+                   @{ Html.RenderAction("getGenre", "Default", new { name = "Anime" });}
+                </div>
+
+                <!--Live Action-->
+                <div class="default__product">
+                   @{ Html.RenderAction("getGenre", "Default", new { name = "Live Action" });}
+                </div>
+            </div>
+
+            <!--Site bar (right)-->
+            <div class="col-lg-4 col-md-6 col-sm-8">
+                <div class="product__sidebar">
+
+                    <!--New Relase-->
+                    <div class="product__sidebar__view">
+                        <div class="section-title">
+                            <h5>New Release</h5>
+                        </div>
+                        <div class="filter__gallery">
+                            @{ Html.RenderAction("getNew", "Default");}
+                        </div>
+                    </div>
+                    
+                    <!--Random for you-->
+                    <div class="product__sidebar__comment">
+                        <div class="section-title">
+                            <h5>Random for you</h5>
+                        </div>
+                        @{ Html.RenderAction("getRandom", "Default");}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Product Section End -->

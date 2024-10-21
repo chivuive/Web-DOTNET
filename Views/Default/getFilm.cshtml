@@ -1,0 +1,21 @@
+﻿@model List<WebApplication.Models.Film>
+
+@foreach (var i in Model)
+{
+    <div class="col-lg-4 col-md-6 col-sm-6">
+        <div class="product__item">
+            <div class="product__item__pic set-bg" data-setbg= "@Url.Content("~/Content/img/"+i.imageurl)">
+                <div class="ep">@i.rating</div>
+                <div class="comment"><i class="fa fa-comments"></i>100</div>
+            </div>
+            <div class="product__item__text">
+                <ul>
+                    <li>Active</li>
+                    <li>Movie</li>
+                </ul>
+                <h5><a href="@ViewBag.meta/@i.meta">@i.name</a></h5>
+            </div>
+        </div>
+    </div>
+}
+

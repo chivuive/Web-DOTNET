@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="45a383997b814d0f9e9da12432b79f45" Name="Diagram1">
+        <EntityTypeShape EntityType="websitedata_dotNetModel.Episode" Width="1.5" PointX="3" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="websitedata_dotNetModel.Film" Width="1.5" PointX="0.75" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="websitedata_dotNetModel.Films_Gendes" Width="1.5" PointX="6" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="websitedata_dotNetModel.Genre" Width="1.5" PointX="3.75" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="websitedata_dotNetModel.Menu" Width="1.5" PointX="5.75" PointY="1.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="websitedata_dotNetModel.Review" Width="1.5" PointX="3" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="websitedata_dotNetModel.User" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <AssociationConnector Association="websitedata_dotNetModel.FK__Episodes__filmid__3F466844" ManuallyRouted="false" />
+        <AssociationConnector Association="websitedata_dotNetModel.FK__Films_Gen__filmi__5165187F" ManuallyRouted="false" />
+        <AssociationConnector Association="websitedata_dotNetModel.FK__Reviews__filmid__47DBAE45" ManuallyRouted="false" />
+        <AssociationConnector Association="websitedata_dotNetModel.FK__Films_Gen__genre__52593CB8" ManuallyRouted="false" />
+        <AssociationConnector Association="websitedata_dotNetModel.FK__Reviews__userid__48CFD27E" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,23 @@
+﻿@model IEnumerable<WebApplication.Models.Menu>
+
+<nav class="header__menu mobile-menu">
+    <ul>
+        @foreach (var i in Model)
+        {
+            if (i.name == "Genre")
+            {
+                <li>
+                    <a href="#">@i.name<span class="arrow_carrot-down"></span></a>
+                    <ul class="dropdown">
+                        @{ Html.RenderAction("getAllGenre", "Default");}
+                    </ul>
+                </li>
+            }
+            else
+            {
+                <li><a href="#">@i.name</a></li>
+            }
+
+        }
+    </ul>
+</nav>
