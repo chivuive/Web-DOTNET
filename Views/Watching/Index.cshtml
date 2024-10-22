@@ -1,7 +1,10 @@
+@model WebApplication.Models.Film
+
 @{
     ViewBag.Title = "Watching";
     Layout = "~/Views/Shared/_MyLayout.cshtml";
 }
+
 <!-- Breadcrumb Begin -->
 <div class="breadcrumb-option">
     <div class="container">
@@ -11,7 +14,7 @@
                     <a href="./index.html"><i class="fa fa-home"></i> Home</a>
                     <a href="./categories.html">Categories</a>
                     <a href="#">Romance</a>
-                    <span>Fate Stay Night: Unlimited Blade</span>
+                    <span>@Model.name</span>
                 </div>
             </div>
         </div>

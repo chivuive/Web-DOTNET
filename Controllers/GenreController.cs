@@ -11,9 +11,10 @@ namespace WebApplication.Controllers
     public class GenreController : Controller
     {
         websitedata_dotNetEntities _db = new websitedata_dotNetEntities();
+
+        
         // GET: Genre
-        public ActionResult Index(String meta)
-        {
+        public ActionResult Index(String meta) {
             var v = from t in _db.Genres
                     where t.meta == meta
                     select t;

@@ -294,7 +294,9 @@
     <Content Include="Scripts\jquery.validate.unobtrusive.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Views\Default\getGenresOfFilm.cshtml" />
     <None Include="Views\Login\Index.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
     <None Include="Views\Signup\Index.cshtml" />
     <None Include="Views\Watching\Index.cshtml" />
     <Content Include="Web.config" />
@@ -318,6 +320,7 @@
     <Content Include="Views\Genre\Index.cshtml" />
     <Content Include="Views\Genre\getFilm.cshtml" />
     <Content Include="Views\Detail\Index.cshtml" />
+    <Content Include="Views\_ViewStart.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

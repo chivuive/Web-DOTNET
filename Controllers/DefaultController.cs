@@ -5,19 +5,17 @@ using System.Web;
 using System.Web.Mvc;
 using WebApplication.Models;
 
-namespace WebApplication.Controllers
-{
-    public class DefaultController : Controller
-    {
+namespace WebApplication.Controllers {
+    public class DefaultController : Controller {
+
         websitedata_dotNetEntities _db = new websitedata_dotNetEntities();
+
         // GET: Default
-        public ActionResult Index()
-        {
+        public ActionResult Index() {
             return View();
         }
 
-        public ActionResult getMenu()
-        {
+        public ActionResult getMenu() {
             var v = from t in _db.Menus
                     where t.hide == false
                     orderby t.order ascending
@@ -25,8 +23,7 @@ namespace WebApplication.Controllers
             return PartialView(v.ToList());
         }
 
-        public ActionResult getSlide()
-        {
+        public ActionResult getSlide() {
             var v = (from t in _db.Films
                      where t.hide == false
                      orderby t.datebegin descending
@@ -34,8 +31,7 @@ namespace WebApplication.Controllers
             return PartialView(v.ToList());
         }
 
-        public ActionResult getNew()
-        {
+        public ActionResult getNew() {
             var v = (from t in _db.Films
                      where t.hide == false
                      orderby t.datebegin descending
@@ -43,8 +39,7 @@ namespace WebApplication.Controllers
             return PartialView(v.ToList());
         }
 
-        public ActionResult getRandom()
-        {
+        public ActionResult getRandom() {
             var v = (from t in _db.Films
                      where t.hide == false
                      orderby Guid.NewGuid()
@@ -52,8 +47,7 @@ namespace WebApplication.Controllers
             return PartialView(v.ToList());
         }
 
-        public ActionResult getGenre(String name)
-        {
+        public ActionResult getGenre(String name) {
             ViewBag.meta = "genre";
             var v = (from t in _db.Genres
                     where (t.hide == false && t.name.Equals(name))
@@ -72,8 +66,7 @@ namespace WebApplication.Controllers
             return PartialView(v.ToList());
         }
 
-        public ActionResult getAllGenre()
-        {
+        public ActionResult getAllGenre() {
             ViewBag.meta = "genre";
             var v = from t in _db.Genres
                     where (t.hide == false)
@@ -81,5 +74,15 @@ namespace WebApplication.Controllers
                     select t;
             return PartialView(v.ToList());
         }
+
+        public ActionResult getGenresOfFilm(int id) {
+            var v = from g in _db.Genres
+                    join fg in _db.Films_Gendes on g.id equals fg.genreid
+                    where (g.hide == false && fg.filmid == id)
+                    orderby g.order ascending
+                    select g;
+            return PartialView(v.ToList());
+        }
+
     }
 }
