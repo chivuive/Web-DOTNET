@@ -18,5 +18,16 @@ namespace WebApplication.Controllers
                     select t;
             return View(v.FirstOrDefault());
         }
+
+        public ActionResult getReview(int filmid)
+        {
+            var v = (from t in _db.Reviews
+                     where t.filmid == filmid
+                     orderby t.order ascending
+                     select t).Take(5);
+            return PartialView(v.ToList());
+        }
+
+
     }
 }

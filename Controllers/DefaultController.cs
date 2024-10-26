@@ -24,6 +24,7 @@ namespace WebApplication.Controllers {
         }
 
         public ActionResult getSlide() {
+            ViewBag.meta = "detail";
             var v = (from t in _db.Films
                      where t.hide == false
                      orderby t.datebegin descending
@@ -32,6 +33,7 @@ namespace WebApplication.Controllers {
         }
 
         public ActionResult getNew() {
+            ViewBag.meta = "detail";
             var v = (from t in _db.Films
                      where t.hide == false
                      orderby t.datebegin descending
@@ -40,6 +42,7 @@ namespace WebApplication.Controllers {
         }
 
         public ActionResult getRandom() {
+            ViewBag.meta = "detail";
             var v = (from t in _db.Films
                      where t.hide == false
                      orderby Guid.NewGuid()
@@ -58,11 +61,11 @@ namespace WebApplication.Controllers {
 
         public ActionResult getFilm(int id) {
             ViewBag.meta = "detail";
-            var v = from f in _db.Films
+            var v = (from f in _db.Films
                     join fg in _db.Films_Gendes on f.id equals fg.filmid
                     where (f.hide == false && fg.genreid == id)
                     orderby f.order ascending
-                    select f;
+                    select f).Take(6);
             return PartialView(v.ToList());
         }
 

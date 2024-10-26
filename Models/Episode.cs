@@ -16,6 +16,7 @@ namespace WebApplication.Models
     {
         public int id { get; set; }
         public int filmid { get; set; }
+        public int episodenumber { get; set; }
         public string title { get; set; }
         public string meta { get; set; }
         public bool hide { get; set; }

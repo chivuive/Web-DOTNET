@@ -14,7 +14,7 @@ namespace WebApplication
             routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
 
             //Detail
-            routes.MapRoute("Detail", "{Type}/{meta}",
+            routes.MapRoute("Detail", "{type}/{meta}",
             new { Controller = "Detail", action = "Index", meta = UrlParameter.Optional },
                 new RouteValueDictionary
                 {
@@ -23,7 +23,7 @@ namespace WebApplication
                 new[] { "WebApplication.Controllers" });
 
             //Watching
-            routes.MapRoute("Watching", "{Type}/{meta}",
+            routes.MapRoute("Watching", "{type}/{meta}",
             new { Controller = "Watching", action = "Index", meta = UrlParameter.Optional },
                 new RouteValueDictionary
                 {
@@ -32,16 +32,16 @@ namespace WebApplication
                 new[] { "WebApplication.Controllers" });
 
             //Genre
-            routes.MapRoute("Genre", "{Type}/{meta}",
+            routes.MapRoute("Genre", "{type}/{meta}",
             new { Controller = "Genre", action = "Index", meta = UrlParameter.Optional },
                 new RouteValueDictionary
                 {
                     {"type", "genre" }
                 },
                 new[] { "WebApplication.Controllers" });
-
+            
             //Login
-            routes.MapRoute("Login", "{Type}/{meta}",
+            routes.MapRoute("Login", "{type}/{meta}",
             new { Controller = "Login", action = "Index", meta = UrlParameter.Optional },
                 new RouteValueDictionary
                 {
@@ -50,7 +50,7 @@ namespace WebApplication
                 new[] { "WebApplication.Controllers" });
 
             //Signup
-            routes.MapRoute("Signup", "{Type}/{meta}",
+            routes.MapRoute("Signup", "{type}/{meta}",
             new { Controller = "Signup", action = "Index", meta = UrlParameter.Optional },
                 new RouteValueDictionary
                 {

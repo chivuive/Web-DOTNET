@@ -362,6 +362,7 @@ ol {
 	top: 62px;
 	opacity: 1;
 	visibility: visible;
+	
 }
 
 .header__menu ul li:hover .dropdown li a {

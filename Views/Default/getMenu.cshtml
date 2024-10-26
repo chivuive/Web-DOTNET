@@ -7,17 +7,16 @@
             if (i.name == "Genre")
             {
                 <li>
-                    <a href="#">@i.name<span class="arrow_carrot-down"></span></a>
-                    <ul class="dropdown">
+                    <a href="/@i.meta">@i.name<span class="arrow_carrot-down"></span></a>
+                    <ul class="dropdown" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: auto">
                         @{ Html.RenderAction("getAllGenre", "Default");}
                     </ul>
                 </li>
             }
             else
             {
-                <li><a href="#">@i.name</a></li>
+                <li><a href="/@i.meta">@i.name</a></li>
             }
-
         }
     </ul>
 </nav>
