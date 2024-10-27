@@ -1,0 +1,9 @@
+﻿@model List<WebApplication.Models.Episode>
+
+<div class="section-title">
+    <h5>List Name</h5>
+</div>
+@foreach (var i in Model)
+{
+    <a href="/detail/@ViewBag.meta/episode-@i.episodenumber">Ep @i.episodenumber</a>
+}

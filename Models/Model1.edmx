@@ -9,10 +9,11 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="filmid" Type="int" Nullable="false" />
           <Property Name="episodenumber" Type="int" Nullable="false" />
           <Property Name="title" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="videourl" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="meta" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="hide" Type="bit" Nullable="false" />
           <Property Name="order" Type="int" Nullable="false" />
@@ -198,10 +199,11 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="filmid" Type="Int32" Nullable="false" />
           <Property Name="episodenumber" Type="Int32" Nullable="false" />
           <Property Name="title" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="videourl" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="meta" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="hide" Type="Boolean" Nullable="false" />
           <Property Name="order" Type="Int32" Nullable="false" />
@@ -401,6 +403,7 @@
                 <ScalarProperty Name="filmid" ColumnName="filmid" />
                 <ScalarProperty Name="episodenumber" ColumnName="episodenumber" />
                 <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="videourl" ColumnName="videourl" />
                 <ScalarProperty Name="meta" ColumnName="meta" />
                 <ScalarProperty Name="hide" ColumnName="hide" />
                 <ScalarProperty Name="order" ColumnName="order" />

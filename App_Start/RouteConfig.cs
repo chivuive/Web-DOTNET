@@ -21,13 +21,11 @@ namespace WebApplication
                     {"type", "detail" }
                 },
                 new[] { "WebApplication.Controllers" });
-
-            //Watching
-            routes.MapRoute("Watching", "{type}/{meta}",
-            new { Controller = "Watching", action = "Index", meta = UrlParameter.Optional },
+            routes.MapRoute("Watching", "{type}/{meta}/episode-{id}",
+            new { Controller = "Detail", action = "watching", id = UrlParameter.Optional },
                 new RouteValueDictionary
                 {
-                    {"type", "watching" }
+                    {"type", "detail" }
                 },
                 new[] { "WebApplication.Controllers" });
 
@@ -39,10 +37,19 @@ namespace WebApplication
                     {"type", "genre" }
                 },
                 new[] { "WebApplication.Controllers" });
-            
+
+            //About
+            routes.MapRoute("About", "{type}/{meta}",
+            new { Controller = "About", action = "Index", meta = UrlParameter.Optional },
+                new RouteValueDictionary
+                {
+                    {"type", "about-us" }
+                },
+                new[] { "WebApplication.Controllers" });
+
             //Login
-            routes.MapRoute("Login", "{type}/{meta}",
-            new { Controller = "Login", action = "Index", meta = UrlParameter.Optional },
+            routes.MapRoute("Login", "{type}",
+            new { Controller = "Login", action = "Index" },
                 new RouteValueDictionary
                 {
                     {"type", "login" }
@@ -50,8 +57,8 @@ namespace WebApplication
                 new[] { "WebApplication.Controllers" });
 
             //Signup
-            routes.MapRoute("Signup", "{type}/{meta}",
-            new { Controller = "Signup", action = "Index", meta = UrlParameter.Optional },
+            routes.MapRoute("Signup", "{type}",
+            new { Controller = "Signup", action = "Index" },
                 new RouteValueDictionary
                 {
                     {"type", "signup" }

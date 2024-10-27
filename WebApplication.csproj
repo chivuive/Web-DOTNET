@@ -127,12 +127,12 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\AboutController.cs" />
     <Compile Include="Controllers\DefaultController.cs" />
     <Compile Include="Controllers\DetailController.cs" />
     <Compile Include="Controllers\GenreController.cs" />
     <Compile Include="Controllers\LoginController.cs" />
     <Compile Include="Controllers\SignupController.cs" />
-    <Compile Include="Controllers\WatchingController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -299,8 +299,10 @@
     <Content Include="Content\js\mixitup.min.js" />
     <Content Include="Content\js\owl.carousel.min.js" />
     <Content Include="Content\js\player.js" />
-    <Content Include="Content\videos\1.mp4" />
-    <Content Include="Content\videos\anime-watch.jpg" />
+    <Content Include="Content\videos\black_background.png" />
+    <Content Include="Content\videos\one-piece-1.mp4" />
+    <Content Include="Content\videos\one-piece-2.mp4" />
+    <Content Include="Content\videos\the-kings-speech-1.mp4" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
@@ -720,10 +722,12 @@
     <Content Include="Views\Genre\getFilm.cshtml" />
     <Content Include="Views\Genre\getAllFilms.cshtml" />
     <Content Include="Views\Detail\getReview.cshtml" />
+    <Content Include="Views\About\Index.cshtml" />
+    <Content Include="Views\Detail\watching.cshtml" />
+    <Content Include="Views\Detail\getEpisode.cshtml" />
     <None Include="Views\Login\Index.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
     <None Include="Views\Signup\Index.cshtml" />
-    <None Include="Views\Watching\Index.cshtml" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
