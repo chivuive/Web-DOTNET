@@ -37,10 +37,9 @@ namespace WebApplication
                     {"type", "genre" }
                 },
                 new[] { "WebApplication.Controllers" });
-
             //About
-            routes.MapRoute("About", "{type}/{meta}",
-            new { Controller = "About", action = "Index", meta = UrlParameter.Optional },
+            routes.MapRoute("About", "{type}",
+            new { Controller = "About", action = "Index" },
                 new RouteValueDictionary
                 {
                     {"type", "about-us" }
@@ -55,7 +54,6 @@ namespace WebApplication
                     {"type", "login" }
                 },
                 new[] { "WebApplication.Controllers" });
-
             //Signup
             routes.MapRoute("Signup", "{type}",
             new { Controller = "Signup", action = "Index" },

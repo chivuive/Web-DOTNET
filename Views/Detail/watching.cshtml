@@ -1,10 +1,8 @@
 ﻿@model WebApplication.Models.Episode
-
 @{
     ViewBag.Title = "Watching";
     Layout = "~/Views/Shared/_MyLayout.cshtml";
 }
-
 <!-- Breadcrumb Begin -->
 <div class="breadcrumb-option">
     <div class="container">
@@ -42,9 +40,7 @@
                     <div class="section-title">
                         <h5>Reviews</h5>
                     </div>
-
                     @{ Html.RenderAction("getReview", "Detail", new { filmid = @Model.Film.id });}
-
                 </div>
                 <div class="anime__details__form">
                     <div class="section-title">

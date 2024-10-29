@@ -13,6 +13,7 @@ namespace WebApplication.Controllers
         // GET: Detail
         public ActionResult Index(String meta)
         {
+            if (string.IsNullOrEmpty(meta)) { return RedirectToAction("Index", "Default"); }
             ViewBag.meta = "detail";
             var v = from t in _db.Films
                     where t.meta == meta
