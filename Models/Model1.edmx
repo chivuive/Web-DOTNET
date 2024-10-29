@@ -9,9 +9,11 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="filmid" Type="int" Nullable="false" />
+          <Property Name="episodenumber" Type="int" Nullable="false" />
           <Property Name="title" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="videourl" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="meta" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="hide" Type="bit" Nullable="false" />
           <Property Name="order" Type="int" Nullable="false" />
@@ -26,7 +28,9 @@
           <Property Name="studio" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="director" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="description" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="releasedate" Type="smalldatetime" />
           <Property Name="duration" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="viewnumber" Type="int" Nullable="false" />
           <Property Name="rating" Type="float" Nullable="false" />
           <Property Name="imageurl" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="meta" Type="nvarchar" MaxLength="255" Nullable="false" />
@@ -90,7 +94,7 @@
           </Key>
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="username" Type="nvarchar" MaxLength="255" Nullable="false" />
-          <Property Name="Password" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="password" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="email" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="meta" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="hide" Type="bit" Nullable="false" />
@@ -195,9 +199,11 @@
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="filmid" Type="Int32" Nullable="false" />
+          <Property Name="episodenumber" Type="Int32" Nullable="false" />
           <Property Name="title" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="videourl" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="meta" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="hide" Type="Boolean" Nullable="false" />
           <Property Name="order" Type="Int32" Nullable="false" />
@@ -213,7 +219,9 @@
           <Property Name="studio" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="director" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="releasedate" Type="DateTime" Precision="0" />
           <Property Name="duration" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="viewnumber" Type="Int32" Nullable="false" />
           <Property Name="rating" Type="Double" Nullable="false" />
           <Property Name="imageurl" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="meta" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
@@ -285,7 +293,7 @@
           </Key>
           <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="username" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="Password" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="password" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="email" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="meta" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="hide" Type="Boolean" Nullable="false" />
@@ -393,7 +401,9 @@
               <MappingFragment StoreEntitySet="Episodes">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="filmid" ColumnName="filmid" />
+                <ScalarProperty Name="episodenumber" ColumnName="episodenumber" />
                 <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="videourl" ColumnName="videourl" />
                 <ScalarProperty Name="meta" ColumnName="meta" />
                 <ScalarProperty Name="hide" ColumnName="hide" />
                 <ScalarProperty Name="order" ColumnName="order" />
@@ -409,7 +419,9 @@
                 <ScalarProperty Name="studio" ColumnName="studio" />
                 <ScalarProperty Name="director" ColumnName="director" />
                 <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="releasedate" ColumnName="releasedate" />
                 <ScalarProperty Name="duration" ColumnName="duration" />
+                <ScalarProperty Name="viewnumber" ColumnName="viewnumber" />
                 <ScalarProperty Name="rating" ColumnName="rating" />
                 <ScalarProperty Name="imageurl" ColumnName="imageurl" />
                 <ScalarProperty Name="meta" ColumnName="meta" />
@@ -477,7 +489,7 @@
               <MappingFragment StoreEntitySet="Users">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="username" ColumnName="username" />
-                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="password" ColumnName="password" />
                 <ScalarProperty Name="email" ColumnName="email" />
                 <ScalarProperty Name="meta" ColumnName="meta" />
                 <ScalarProperty Name="hide" ColumnName="hide" />

@@ -27,7 +27,9 @@ namespace WebApplication.Models
         public string studio { get; set; }
         public string director { get; set; }
         public string description { get; set; }
+        public Nullable<System.DateTime> releasedate { get; set; }
         public string duration { get; set; }
+        public int viewnumber { get; set; }
         public double rating { get; set; }
         public string imageurl { get; set; }
         public string meta { get; set; }

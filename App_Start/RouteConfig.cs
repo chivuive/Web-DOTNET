@@ -14,44 +14,49 @@ namespace WebApplication
             routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
 
             //Detail
-            routes.MapRoute("Detail", "{Type}/{meta}",
+            routes.MapRoute("Detail", "{type}/{meta}",
             new { Controller = "Detail", action = "Index", meta = UrlParameter.Optional },
                 new RouteValueDictionary
                 {
                     {"type", "detail" }
                 },
                 new[] { "WebApplication.Controllers" });
-
-            //Watching
-            routes.MapRoute("Watching", "{Type}/{meta}",
-            new { Controller = "Watching", action = "Index", meta = UrlParameter.Optional },
+            routes.MapRoute("Watching", "{type}/{meta}/episode-{id}",
+            new { Controller = "Detail", action = "watching", id = UrlParameter.Optional },
                 new RouteValueDictionary
                 {
-                    {"type", "watching" }
+                    {"type", "detail" }
                 },
                 new[] { "WebApplication.Controllers" });
 
             //Genre
-            routes.MapRoute("Genre", "{Type}/{meta}",
+            routes.MapRoute("Genre", "{type}/{meta}",
             new { Controller = "Genre", action = "Index", meta = UrlParameter.Optional },
                 new RouteValueDictionary
                 {
                     {"type", "genre" }
                 },
                 new[] { "WebApplication.Controllers" });
+            //About
+            routes.MapRoute("About", "{type}",
+            new { Controller = "About", action = "Index" },
+                new RouteValueDictionary
+                {
+                    {"type", "about-us" }
+                },
+                new[] { "WebApplication.Controllers" });
 
             //Login
-            routes.MapRoute("Login", "{Type}/{meta}",
-            new { Controller = "Login", action = "Index", meta = UrlParameter.Optional },
+            routes.MapRoute("Login", "{type}",
+            new { Controller = "Login", action = "Index" },
                 new RouteValueDictionary
                 {
                     {"type", "login" }
                 },
                 new[] { "WebApplication.Controllers" });
-
             //Signup
-            routes.MapRoute("Signup", "{Type}/{meta}",
-            new { Controller = "Signup", action = "Index", meta = UrlParameter.Optional },
+            routes.MapRoute("Signup", "{type}",
+            new { Controller = "Signup", action = "Index" },
                 new RouteValueDictionary
                 {
                     {"type", "signup" }
