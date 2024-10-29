@@ -23,6 +23,12 @@
     <link rel="stylesheet" href="~/Content/css/owl.carousel.min.css" type="text/css">
     <link rel="stylesheet" href="~/Content/css/slicknav.min.css" type="text/css">
     <link rel="stylesheet" href="~/Content/css/style.css" type="text/css">
+
+    <style>
+        .footerColor h3, .footerColor p, .footerColor a, .footerColor i {
+            color: white;
+        }
+    </style>
 </head>
 
 <body>
@@ -37,7 +43,7 @@
             <div class="row">
                 <div class="col-lg-2">
                     <div class="header__logo">
-                        <a href="default"> <!--warning-->
+                        <a href="/default"> <!--warning-->
                             <img src="~/Content/img/old.png" alt="OldFilms">
                         </a>
                     </div>
@@ -50,7 +56,7 @@
                 <div class="col-lg-2">
                     <div class="header__right">
                         <a href="#" class="search-switch"><span class="icon_search"></span></a>
-                        <a href="#"><span class="icon_profile"></span></a>
+                        <a href="/login"><span class="icon_profile"></span></a>
                     </div>
                 </div>
             </div>
@@ -66,34 +72,51 @@
         </div>
         <div class="container">
             <div class="row">
-                <div class="col-lg-3">
-                    <div class="footer__logo">
-                        <a href="./index.html"><img src="img/logo.png" alt=""></a>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="footer__nav">
-                        <ul>
-                            <li class="active"><a href="./index.html">Homepage</a></li>
-                            <li><a href="./categories.html">Categories</a></li>
-                            <li><a href="./blog.html">Our Blog</a></li>
-                            <li><a href="#">Contacts</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="col-lg-3">
-                    <p>
-                        <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-                        Copyright &copy;
-                        <script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="fa fa-heart" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
-                        <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-                    </p>
 
+                <div class="col-lg-3 footerColor">
+                    <div class="footer__logo">
+                        <a href="/default"><img src="~/Content/img/old.png" alt="OldFilm"></a>
+                    </div>
                 </div>
+
+                <div class="col-lg-3 footerColor">
+                    <h3>Contact Us</h3>
+                    <p></p>
+                    <ul>
+                        <li><p>Email: cuxfilms@gamil.com</p></li>
+                        <li><p>Phone: +84 0912 345 678</p></li>
+                        <li><p>Address: 19 Nguyen Huu Tho, District 7, Ho Chi Minh city</p></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 footerColor">
+                    <h3>Regulations</h3>
+                    <p></p>
+                    <ul>
+                        <li><p>Privacy</p></li>
+                        <li><p>Legal Notices</p></li>
+                        <li><p>Terms of Use</p></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 footerColor">
+                    <h3>Social</h3>
+                    <p></p>
+                    <ul>
+                        <li><i class="fa fa-facebook" aria-hidden="true"></i></li>
+                        <li><i class="fa fa-twitter" aria-hidden="true"></i></li>
+                        <li><i class="fa fa-instagram" aria-hidden="true"></i></li>
+                    </ul>
+                    <div>
+                        <p>&copy; 2024 CuxFilms. All rights reserved.</p>
+                    </div>
+                </div>
+
             </div>
         </div>
     </footer>
     <!-- Footer Section End -->
+
     <!-- Search model Begin -->
     <div class="search-model">
         <div class="h-100 d-flex align-items-center justify-content-center">
@@ -113,7 +136,6 @@
     <script src="~/Content/js/jquery.slicknav.js"></script>
     <script src="~/Content/js/owl.carousel.min.js"></script>
     <script src="~/Content/js/main.js"></script>
-
 
 </body>
 
