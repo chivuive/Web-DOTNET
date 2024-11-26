@@ -20,14 +20,14 @@ namespace WebApplication
                 {
                     {"type", "detail" }
                 },
-                new[] { "WebApplication.Controllers" });
+                namespaces: new[] { "WebApplication.Controllers" });
             routes.MapRoute("Watching", "{type}/{meta}/episode-{id}",
             new { Controller = "Detail", action = "watching", id = UrlParameter.Optional },
                 new RouteValueDictionary
                 {
                     {"type", "detail" }
                 },
-                new[] { "WebApplication.Controllers" });
+                namespaces: new[] { "WebApplication.Controllers" });
 
             //Genre
             routes.MapRoute("Genre", "{type}/{meta}",
@@ -44,7 +44,7 @@ namespace WebApplication
                 {
                     {"type", "about-us" }
                 },
-                new[] { "WebApplication.Controllers" });
+                namespaces: new[] { "WebApplication.Controllers" });
 
             //Login
             routes.MapRoute("Login", "{type}",
@@ -53,7 +53,7 @@ namespace WebApplication
                 {
                     {"type", "login" }
                 },
-                new[] { "WebApplication.Controllers" });
+                namespaces: new[] { "WebApplication.Controllers" });
             //Signup
             routes.MapRoute("Signup", "{type}",
             new { Controller = "Signup", action = "Index" },
@@ -61,13 +61,14 @@ namespace WebApplication
                 {
                     {"type", "signup" }
                 },
-                new[] { "WebApplication.Controllers" });
+                namespaces: new[] { "WebApplication.Controllers" });
 
             //Default
             routes.MapRoute(
                 name: "Default",
                 url: "{controller}/{action}/{id}",
-                defaults: new { controller = "Default", action = "Index", id = UrlParameter.Optional }
+                defaults: new { controller = "Default", action = "Index", id = UrlParameter.Optional },
+                namespaces: new[] { "WebApplication.Controllers" }
             );
             
         }
