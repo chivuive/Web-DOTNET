@@ -5,119 +5,137 @@
     Layout = "~/Areas/admin/Views/Shared/_MyLayout.cshtml";
 }
 
+<style>
+    h2 {
+        color: #2c3e50;
+        font-size: 2em;
+        margin-bottom: 20px;
+    }
+
+    .dl-horizontal dt {
+        font-weight: bold;
+        color: #34495e;
+    }
+
+    .dl-horizontal dd {
+        margin-left: 0;
+        padding-left: 10px;
+    }
+
+    .dl-horizontal {
+        display: flex;
+        flex-wrap: wrap;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #ecf0f1;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+        .dl-horizontal dt, .dl-horizontal dd {
+            flex-basis: 45%;
+            margin-bottom: 10px;
+        }
+
+        .dl-horizontal dd {
+            font-style: italic;
+            color: #7f8c8d;
+        }
+
+        .dl-horizontal dt {
+            width: 30%;
+        }
+
+        .dl-horizontal dd {
+            width: 65%;
+        }
+
+    /* styles for Edit and Back to List buttons */
+    .btn-link {
+        color: #2980b9;
+        text-decoration: none;
+        padding: 10px 20px;
+        margin: 10px;
+        border-radius: 5px;
+        background-color: #ecf0f1;
+        border: 2px solid #2980b9; /* Added border */
+        display: inline-block;
+        text-align: center;
+        transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    }
+
+    /* Center the buttons in their container */
+    p {
+        text-align: center;
+    }
+
+    /* Hover effect for buttons */
+    .btn-link:hover {
+        background-color: #2980b9;
+        color: white;
+        border-color: #1d6fa5; /* Darker border color on hover */
+        text-decoration: none;
+    }
+
+    /* Active state for buttons */
+    .btn-link:active {
+        background-color: #1d6fa5;
+        border-color: #1a5a80; /* Even darker border on click */
+    }
+
+
+</style>
+
 <h2>Details</h2>
 
 <div>
     <h4>Film</h4>
     <hr />
     <dl class="dl-horizontal">
-        <dt>
-            @Html.DisplayNameFor(model => model.name)
-        </dt>
+        <dt>@Html.DisplayNameFor(model => model.name)</dt>
+        <dd>@Html.DisplayFor(model => model.name)</dd>
 
-        <dd>
-            @Html.DisplayFor(model => model.name)
-        </dd>
+        <dt>@Html.DisplayNameFor(model => model.studio)</dt>
+        <dd>@Html.DisplayFor(model => model.studio)</dd>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.studio)
-        </dt>
+        <dt>@Html.DisplayNameFor(model => model.director)</dt>
+        <dd>@Html.DisplayFor(model => model.director)</dd>
 
-        <dd>
-            @Html.DisplayFor(model => model.studio)
-        </dd>
+        <dt>@Html.DisplayNameFor(model => model.description)</dt>
+        <dd>@Html.DisplayFor(model => model.description)</dd>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.director)
-        </dt>
+        <dt>@Html.DisplayNameFor(model => model.releasedate)</dt>
+        <dd>@Html.DisplayFor(model => model.releasedate)</dd>
 
-        <dd>
-            @Html.DisplayFor(model => model.director)
-        </dd>
+        <dt>@Html.DisplayNameFor(model => model.duration)</dt>
+        <dd>@Html.DisplayFor(model => model.duration)</dd>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.description)
-        </dt>
+        <dt>@Html.DisplayNameFor(model => model.viewnumber)</dt>
+        <dd>@Html.DisplayFor(model => model.viewnumber)</dd>
 
-        <dd>
-            @Html.DisplayFor(model => model.description)
-        </dd>
+        <dt>@Html.DisplayNameFor(model => model.rating)</dt>
+        <dd>@Html.DisplayFor(model => model.rating)</dd>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.releasedate)
-        </dt>
+        <dt>@Html.DisplayNameFor(model => model.imageurl)</dt>
+        <dd>@Html.DisplayFor(model => model.imageurl)</dd>
 
-        <dd>
-            @Html.DisplayFor(model => model.releasedate)
-        </dd>
+        <dt>@Html.DisplayNameFor(model => model.meta)</dt>
+        <dd>@Html.DisplayFor(model => model.meta)</dd>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.duration)
-        </dt>
+        <dt>@Html.DisplayNameFor(model => model.hide)</dt>
+        <dd>@Html.DisplayFor(model => model.hide)</dd>
 
-        <dd>
-            @Html.DisplayFor(model => model.duration)
-        </dd>
+        <dt>@Html.DisplayNameFor(model => model.order)</dt>
+        <dd>@Html.DisplayFor(model => model.order)</dd>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.viewnumber)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.viewnumber)
-        </dd>
-
-        <dt>
-            @Html.DisplayNameFor(model => model.rating)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.rating)
-        </dd>
-
-        <dt>
-            @Html.DisplayNameFor(model => model.imageurl)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.imageurl)
-        </dd>
-
-        <dt>
-            @Html.DisplayNameFor(model => model.meta)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.meta)
-        </dd>
-
-        <dt>
-            @Html.DisplayNameFor(model => model.hide)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.hide)
-        </dd>
-
-        <dt>
-            @Html.DisplayNameFor(model => model.order)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.order)
-        </dd>
-
-        <dt>
-            @Html.DisplayNameFor(model => model.datebegin)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.datebegin)
-        </dd>
-
+        <dt>@Html.DisplayNameFor(model => model.datebegin)</dt>
+        <dd>@Html.DisplayFor(model => model.datebegin)</dd>
     </dl>
 </div>
+
 <p>
-    @Html.ActionLink("Edit", "Edit", new { id = Model.id }) |
-    @Html.ActionLink("Back to List", "Index")
+    @Html.ActionLink("Edit", "Edit", new { id = Model.id }, new { @class = "btn-link" }) |
+    @Html.ActionLink("Back to List", "Index", null, new { @class = "btn-link" })
 </p>
+

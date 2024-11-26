@@ -75,6 +75,16 @@ h6 {
 	font-size: 16px;
 }
 
+.no-change a {
+	text-decoration: none;
+	color: inherit; /* Giữ màu chữ mặc định */
+}
+
+	.no-change a:hover,
+	.no-change a:active {
+		color: inherit; /* Không thay đổi màu khi hover và active */
+	}
+
 p {
 	font-size: 15px;
 	font-family: "Mulish", sans-serif;

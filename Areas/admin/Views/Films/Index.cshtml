@@ -20,7 +20,7 @@
                            style="width: 300px;" />
                     <button class="btn btn-primary btn-round ms-auto" onclick="window.location.href='@Url.Action("Create", "Films")'">
                         <i class="fa fa-plus"></i>
-                        Add Row
+                        Add Film
                     </button>
                 </div>
             </div>
@@ -68,7 +68,7 @@
                                         @Html.DisplayFor(modelItem => item.director)
                                     </td>
                                     <td>
-                                        @Html.DisplayFor(modelItem => item.description)
+                                        @Html.Raw(item.description)
                                     </td>
                                     <td>
                                         @Html.DisplayFor(modelItem => item.releasedate)

@@ -8,10 +8,10 @@
 <h2>Edit</h2>
 
 
-@using (Html.BeginForm("Edit", "Films", FormMethod.Post, new {enctype = "multipart/form-data"}))
+@using (Html.BeginForm("Edit", "Films", FormMethod.Post, new { enctype = "multipart/form-data" }))
 {
     @Html.AntiForgeryToken()
-    
+
     <div class="form-horizontal">
         <h4>Film</h4>
         <hr />
@@ -88,7 +88,7 @@
                 <input type="file" name="img" id="img" accept=".jpg,.png,.gif,.jpeg,.bmp" />
             </div>
             <div class="col-md-4">
-                <img src="~Content/upload/img/films/@Model.imageurl" width="100px"/>
+                <img src="~Content/upload/img/films/@Model.imageurl" width="100px" />
             </div>
         </div>
 
@@ -104,7 +104,7 @@
             @Html.LabelFor(model => model.hide, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
                 <div class="checkbox">
-                    @{ 
+                    @{
                         bool hide = Model.hide;
                     }
                     @Html.CheckBoxFor(model => model.hide)
@@ -139,3 +139,26 @@
 <div>
     @Html.ActionLink("Back to List", "Index")
 </div>
+
+@section _Footer{
+    <!-- ck -->
+    <script src="~/Areas/admin/Content/ckfinder/ckfinder.js"></script>
+    <script src="~/Areas/admin/Content/ckeditor/ckeditor.js"></script>
+    <script type="text/javascript">
+        var editor = CKEDITOR.replace("description");
+        var editor = CKEDITOR.replace("description", { height: '600px' });
+        customConfig: '/Areas/admin/Content/ckeditor/config.js';
+    </script>
+    <script>
+        $(function () {
+            $('#name').keyup(function () {
+                var text = $.trim($(this).val().toLowerCase());
+                var text_create;
+                text_create = text.replace(/à|á|ạ|ả|ã|ầ|ấ|ậ|ẩ|ẫ|ă|ằ|ắ|ặ|ẳ|ẵ/g, "a")
+                    .replace(/\ /g, '-')
+                    .replace(/đ/g, "d");
+                $('#meta').val(text_create);
+            }).keyup();
+        });
+    </script>
+}

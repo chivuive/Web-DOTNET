@@ -88,11 +88,16 @@
 
 @section _Footer{
     <!-- ck -->
-    <script src="~/Areas/admin/Content/ckfinder/ckfinder.js"></script>
-    <script src="~/Areas/admin/Content/ckeditor/ckeditor.js"></script>
-    <script type="text/javascript">
-        var editor = CKEDITOR.replace("description");
-        var editor = CKEDITOR.replace("description", { height: '600px' });
-        customConfig: '/Areas/admin/Content/ckeditor/config.js';
+    <script>
+        $(function () {
+            $('#name').keyup(function () {
+                var text = $.trim($(this).val().toLowerCase());
+                var text_create;
+                text_create = text.replace(/à|á|ạ|ả|ã|ầ|ấ|ậ|ẩ|ẫ|ă|ằ|ắ|ặ|ẳ|ẵ/g, "a")
+                    .replace(/\ /g, '-')
+                    .replace(/đ/g, "d");
+                $('#meta').val(text_create);
+            }).keyup();
+        });
     </script>
 }

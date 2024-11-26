@@ -2170,6 +2170,7 @@
     <Content Include="Content\js\mixitup.min.js" />
     <Content Include="Content\js\owl.carousel.min.js" />
     <Content Include="Content\js\player.js" />
+    <Content Include="Content\upload\img\films\shirt3.jpg" />
     <Content Include="Content\videos\black_background.png" />
     <Content Include="Content\videos\one-piece-1.mp4" />
     <Content Include="Content\videos\one-piece-2.mp4" />
@@ -2713,7 +2714,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Areas\admin\Content\upload\" />
     <Folder Include="Areas\admin\Data\" />
     <Folder Include="Areas\admin\Model\" />
   </ItemGroup>
