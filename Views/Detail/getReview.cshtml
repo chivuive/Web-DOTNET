@@ -1,0 +1,17 @@
+﻿@model List<WebApplication.Models.Review>
+
+@foreach (var i in Model)
+{
+    <div class="anime__review__item">
+        <div class="anime__review__item__pic">
+            <img src="@Url.Content("~/Content/img/user.jpg")" alt="user">
+        </div>
+        <div class="anime__review__item__text">
+            <h6>@i.User.username</h6>
+            <p>
+                @i.comment
+            </p>
+        </div>
+    </div>
+}
+

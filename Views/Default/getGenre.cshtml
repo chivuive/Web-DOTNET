@@ -1,0 +1,30 @@
+﻿@model IEnumerable<WebApplication.Models.Genre>
+
+@foreach (var i in Model)
+{
+    <div class="row">
+        <div class="col-lg-8 col-md-8 col-sm-8">
+            <div class="section-title">
+                <h4>@i.name</h4>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4">
+            <div class="btn__all">
+                <a href=@Url.Content(@ViewBag.meta+"/"+@i.meta) class="primary-btn">View All<span class="arrow_right"></span></a>
+            </div>
+        </div>
+    </div>
+    <!--List film-->
+    <div class="row">
+        @{ Html.RenderAction("getFilm", "Default", new { id = @i.id });}
+    </div>
+}
+
+
+
+
+
+
+
+
+
